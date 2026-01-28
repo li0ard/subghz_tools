@@ -1,0 +1,14 @@
+{
+  "name": "@li0ard/subghz_tools",
+  "module": "src/index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@li0ard/keeloq": "^0.1.3"
+  }
+}
