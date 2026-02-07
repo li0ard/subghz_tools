@@ -1,5 +1,5 @@
-import { BitSequence, inRange, manchester_advance, ManchesterEvent, ManchesterState, SubGHzDecoder } from "../common/index.js"
-import { v1_crc } from "./kia_stuff.js";
+import { BitSequence, inRange, manchester_advance, ManchesterEvent, ManchesterState, SubGHzDecoder } from "../../common/index.js"
+import { v1_crc } from "./utils.js";
 
 const KIAV1_CONFIG = {
     te_short: 800,
@@ -17,7 +17,7 @@ enum KiaV1DecoderStep {
 export enum KiaV1Button {
     CLOSE = 1,
     OPEN,
-    TRUNK
+    BOOT
 }
 
 export interface KiaV1Packet {

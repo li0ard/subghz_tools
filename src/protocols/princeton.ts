@@ -77,8 +77,7 @@ export class PrincetonProtocol extends SubGHzDecoder<PrincetonPacket> {
                                 const te = Math.round(state.te_accumulator / (state.bit_count * 4 + 1));
                                 let gt = Math.round(duration / te);
                                 if (gt < guard_time_min || gt > guard_time_max) gt = guard_time_default;
-                                const packet: PrincetonPacket = { key: state.decoded_data, te, gt };
-                                onPacket(packet);
+                                onPacket({ key: state.decoded_data, te, gt });
                             }
 
                             state.last_key = state.decoded_data;

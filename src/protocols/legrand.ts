@@ -102,8 +102,7 @@ export class LegrandProtocol extends SubGHzDecoder<LegrandPacket> {
                         if (state.bit_count >= min_count_bit_for_found) {
                             if (state.last_key !== 0 && state.last_key === state.decoded_data) {
                                 const te = Math.round(state.te_accumulator / (state.bit_count * 4));
-                                const packet: LegrandPacket = { key: state.decoded_data & 0x3FFFF, te };
-                                onPacket(packet);
+                                onPacket({ key: state.decoded_data & 0x3FFFF, te });
                             }
           
                             state.last_key = state.decoded_data;

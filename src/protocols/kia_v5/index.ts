@@ -1,5 +1,5 @@
-import { BitSequence, inRange, manchester_advance, ManchesterEvent, ManchesterState, SubGHzDecoder } from "../common/index.js";
-import { KiaV5Impl } from "./kia_stuff.js";
+import { BitSequence, inRange, manchester_advance, ManchesterEvent, ManchesterState, SubGHzDecoder } from "../../common/index.js";
+import { KiaV5Impl } from "./utils.js";
 
 const KIAV5_CONFIG = {
     te_short: 400,

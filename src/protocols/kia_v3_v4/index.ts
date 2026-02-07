@@ -1,5 +1,5 @@
-import { inRange, SubGHzDecoder } from "../common/index.js";
-import { KiaV3V4Impl, v3v4_crc } from "./kia_stuff.js";
+import { inRange, SubGHzDecoder } from "../../common/index.js";
+import { KiaV3V4Impl, v3v4_crc } from "./utils.js";
 
 const KIAV3V4_CONFIG = {
     te_short: 400,
@@ -67,7 +67,7 @@ export class KiaV3V4Protocol extends SubGHzDecoder<KiaV3V4Packet> {
         const decoded = KiaV3V4Impl.decode(key);
         return {
             key,
-            version: instance.is_v3_sync ? 1 : 0,
+            version: instance.is_v3_sync ? 3 : 4,
             bitCount: instance.bit_count,
             crc,
             crcValid: v3v4_crc(instance.raw_bits) == crc,

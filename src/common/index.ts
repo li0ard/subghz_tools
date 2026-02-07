@@ -26,6 +26,27 @@ export class BitSequence {
 
         return output;
     }
+
+    shr(n: number): BitSequence {
+        if (n <= 0) return this.slice();
+        if (n >= this.bits.length) {
+            const result = new BitSequence();
+            for (let i = 0; i < this.bits.length; i++) result.addZero();
+            return result;
+        }
+
+        const result = new BitSequence();
+        for (let i = 0; i < n; i++) result.addZero();
+        
+        const keepCount = this.bits.length - n;
+        for (let i = 0; i < keepCount; i++) {
+            if (this.bits[i]) result.addOne();
+            else result.addZero();
+        }
+
+        return result;
+    }
+
     toBytes(): Uint8Array {
         const byteLength = Math.ceil(this.length / 8);
         const output = new Uint8Array(byteLength);
